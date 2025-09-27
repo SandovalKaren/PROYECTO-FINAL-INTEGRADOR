@@ -26,4 +26,4 @@ const userSchema = Schema({
         default: 'user'
     }
 }); 
-module.exports = mongoose.model('user', userSchema);
+module.exports = mongoose.model('user', userSchema); 

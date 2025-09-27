@@ -6,12 +6,12 @@ const axios = require("axios");
 const AuthService = {
   register: async ({ email, password, username }) => {
     try {
-      const apiKey = process.env.ABSTRACT_API_KEY; 
-      const response = await axios.get(`https://emailvalidation.abstractapi.com/v1/?api_key=${apiKey}&email=${email}`);
+      //const apiKey = process.env.ABSTRACT_API_KEY; 
+     // const response = await axios.get(`https://emailvalidation.abstractapi.com/v1/?api_key=${apiKey}&email=${email}`);
 
-      if (!response.data.is_valid_format.value || response.data.deliverability !== "DELIVERABLE") {
-        return { statusCode: 400, message: "El email no es válido o no puede recibir correos" };
-      }
+      //if (!response.data.is_valid_format.value || response.data.deliverability !== "DELIVERABLE") {
+      //  return { statusCode: 400, message: "El email no es válido o no puede recibir correos" };
+     // }
 
       const existingUser = await User.findOne({ email });
       if (existingUser) {
@@ -34,25 +34,25 @@ const AuthService = {
     }
   },
 
-  login: async ({ username, password }) => {
-    try {
-      const user = await User.findOne({ username });
-      if (!user) 
-        return { statusCode: 404, message: "El usuario no existe" };
+  login: async ({ email, password }) => {
+  try {
+    const user = await User.findOne({ email });  
+    if (!user)
+      return { statusCode: 404, message: "El usuario no existe" };
 
-      const validatedPassword = bcrypt.compareSync(password, user.password);
-      if (!validatedPassword) 
-        return { statusCode: 401, message: "Credenciales inválidas" };
+    const validatedPassword = bcrypt.compareSync(password, user.password);
+    if (!validatedPassword)
+      return { statusCode: 401, message: "Credenciales inválidas" };
 
-      
-      const token = generateJWT(user.email);
+    const token = await generateJWT(user._id);
 
-      return { token, user: { id: user._id, username: user.username, email: user.email } };
-    } catch (error) {
-      console.error(error);
-      return { statusCode: 500, message: "Error en el login" };
-    }
+    return { token, user: { id: user._id, username: user.username, email: user.email } };
+  } catch (error) {
+    console.error(error);
+    return { statusCode: 500, message: "Error en el login" };
   }
+}
+
 };
 
 module.exports = AuthService;

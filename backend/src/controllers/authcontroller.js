@@ -5,11 +5,8 @@ const AuthController = {
     try {
       const result = await AuthService.register(req.body);
 
-      if (result.statuscode) {
-        return res.status(result.statuscode).json({ message: result.message });
-      }
 
-      return res.status(201).json(result);
+      return res.status(201).json("usuario creado");
     } catch (error) {
       console.error(error);
       res.status(500).json({ message: "Error en el servidor" });
@@ -20,8 +17,8 @@ const AuthController = {
     try {
       const result = await AuthService.login(req.body);
 
-      if (result.statuscode) {
-        return res.status(result.statuscode).json({ message: result.message });
+      if (result.statusCode) {
+        return res.status(result.statusCode).json({ message: result.message });
       }
 
       return res.status(200).json({ token: result.token, user: result.user });

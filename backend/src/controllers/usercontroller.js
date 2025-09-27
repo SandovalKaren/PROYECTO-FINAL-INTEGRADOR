@@ -12,13 +12,16 @@ const UserController = {
   },
 
   getUserById: async (req, res) => {
-    try {
-      const user = await UserService.getUserById(req.params.id);
-      res.json(user);
-    } catch (error) {
-      res.status(404).json({ message: error.message });
+  try {
+    const user = await UserService.getUserById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
     }
-  },
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+},
 
   getUserByUsername: async (req, res) => {
     try {
